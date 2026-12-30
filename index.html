@@ -162,35 +162,23 @@
         }
     
         .container:not(.loading) .logo-wrapper img { display: none; }
-        .ready svg { width: 74px; border-radius: 7px; box-shadow: 0 5px 18px #101b321a; }
-        .ready .promo-badge::before { content: "● "; color: #13a64a; }
-        #deal { overflow-wrap: anywhere; }
-        #deal h2 { display: inline-block; color: #146830; background: #dcfce7; border: 1px solid #77e69e; border-radius: 24px; font-size: .8rem; padding: 6px 12px; }
-        #deal p, .ready #status { font-size: .81rem; }
-        #unlock { display: block; margin-top: 18px; background: linear-gradient(#15a347,#137d3c); color: white; padding: 16px 6px; border-radius: 12px; font-weight: 800; text-decoration: none; box-shadow: 0 7px 16px #137d3c33; }
-        #unlock:hover { background: #106736; }
-        #change { margin: 0 auto; border: none; background: transparent; text-decoration: underline; color: #50607a; }
-        #change::after { content: none; }
-        #deal { padding-bottom: 0; }
-        body:has(.ready) { padding: 4px; background: #edf2f7; }
-        .ready { max-width: 412px; padding: 33px 5% 24px; padding-inline: min(5vw, 24px); border-radius: 20px; overflow-wrap: anywhere; }
-        .ready .logo-wrapper { margin-bottom: 17px; }
-        .ready .promo-badge { position: relative; width: 100%; padding: 5px 20px; line-height: 13px; }
-        .ready .promo-badge::before { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: #13a64a; box-shadow: 0 0 0 3px #c6ebd1; content: ""; }
-        #deal { margin-top: 22px; padding: 18px 16px 4px; }
-        #deal h2 { margin: 0 0 9px; font-size: 12px; }
-        #deal p { line-height: 1.5; color: #364661; }
-        #timer { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 11px; background: #fef9c3; border: 1px solid #facc15; border-radius: 8px; color: #924b08; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
-        #unlock { margin-top: 14px; }
-        #change { min-height: 36px; font-size: 12.5px; }
-        .ready #status::before { content: "◷"; color: #13963e; margin-right: 6px; font-size: 16px; }
         [hidden] { display: none !important; }
-    </style>
+    main[inert]{filter:blur(4px) brightness(.9)}
+#gate{position:fixed;inset:0;display:grid;place-items:center;z-index:5;padding:16px}
+#gate label{box-sizing:border-box;width:min(100%,360px);min-height:84px;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fafafa;border:1px solid #d3d3d3;border-radius:6px;box-shadow:0 2px 5px #0003;cursor:pointer;color:#222;font:15px Arial,sans-serif;margin:0}
+#gate input{appearance:none;box-sizing:border-box;width:28px;height:28px;flex:none;background:#fff;border:2px solid #c1c1c1;border-radius:2px;margin:0;padding:0;cursor:pointer}
+#gate{cursor:pointer;touch-action:manipulation}
+#gate input:checked{background:#168343;border-color:#168343;opacity:1;display:grid;place-items:center}
+#gate input:checked::after{content:"";width:7px;height:15px;border:solid white;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+#gate small{display:block;font:12px Arial;color:#555;margin-top:4px}
+#gate input:focus-visible{outline:3px solid #0b79bf;outline-offset:3px}
+</style>
 </head>
 <body>
-    <main class="container">
+    <div id="gate"><label><input type="checkbox" id="go"><span>I'm not a robot</span><img alt="" width="56" height="56" style="margin-left:auto;flex:none;object-fit:contain" src="imagem-direita.webp"></label></div>
+    <main class="container" inert>
         <div class="logo-wrapper">
-            <img src="../logo-takealot.svg" alt="Takealot">
+            <img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0IiB2aWV3Qm94PSIwIDAgMTQwIDI5IiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjI5IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj48ZGVmcz48cGF0aCBpZD0iYSIgZD0iTTAgLjAzaDEzOS44NFYyOC40SDB6Ii8+PHBhdGggaWQ9ImMiIGQ9Ik0wIC4wM2gxMzkuODRWMjguNEgweiIvPjwvZGVmcz48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0xMzIuMTYgMjYuOGMtNi45OSAzLjYtMTUuNTkuOS0xOS4yMi02LjA1YTE0LjE1IDE0LjE1IDAgMCAxIDYuMDgtMTkuMTJjNi45OS0zLjYxIDE1LjU5LS45IDE5LjIyIDYuMDUgMy42MiA2Ljk1LjkgMTUuNTEtNi4wOCAxOS4xMnoiIGZpbGw9IiMwQjc5QkYiLz48cGF0aCBkPSJNMTE4LjU4IDE0Ljk4bDEuMjMuMTNhMi45MyAyLjkzIDAgMCAxLS45MiAxLjc0Yy0uNDUuMzgtMSAuNTctMS42NC41Ny0uODcgMC0xLjU0LS4zMi0yLjAxLS45NS0uNDctLjYzLS43LTEuNC0uNy0yLjMyIDAtLjk1LjI1LTEuNzMuNzctMi4zNC41LS42MiAxLjE5LS45MyAyLjA0LS45MyAxLjM4IDAgMi4yLjcyIDIuNDYgMi4xNmwtMS4yMy4xN2MtLjEtLjc4LS40OS0xLjE3LTEuMTUtMS4xNy0uNDggMC0uODMuMjEtMS4wNS42My0uMjIuNDItLjMzLjkzLS4zMyAxLjUzIDAgLjYzLjExIDEuMTIuMzQgMS40Ny4yMy4zNC41NC41MS45NS41MS42MyAwIDEuMDQtLjQgMS4yNC0xLjJNMTIzLjQ1IDE2LjI1Yy45NiAwIDEuNDMtLjcxIDEuNDMtMi4xMyAwLS42NC0uMTEtMS4xNS0uMzQtMS41MmExLjE1IDEuMTUgMCAwIDAtMS4wNS0uNTZjLS41IDAtLjg2LjItMS4xLjU4LS4yMy4zOC0uMzUuODktLjM1IDEuNTIgMCAuNjkuMTIgMS4yLjM3IDEuNTcuMjYuMzYuNi41NCAxLjA0LjU0bS0uMDUgMS4xN2MtLjkzIDAtMS42NS0uMzMtMi4xNC0xYTMuNzcgMy43NyAwIDAgMS0uNzMtMi4zYzAtLjkyLjI3LTEuNy44MS0yLjMxYTIuNzMgMi43MyAwIDAgMSAyLjE1LS45M2MuODUgMCAxLjU0LjMgMi4wOS45LjU0LjYuODEgMS4zOC44MSAyLjM0IDAgMS0uMjggMS44LS44NSAyLjQtLjU2LjYtMS4yOC45LTIuMTQuOU0xMzYuNjQgMTcuMjloLTEuNXYtMy45MWMwLS44MS0uMzUtMS4yMi0xLjA4LTEuMjItLjQyIDAtLjc1LjE1LTEgLjQ2LS4yNi4zLS4zOC43Ni0uMzggMS4zN3YzLjNoLTEuNTJ2LTMuOTFjMC0uODMtLjM0LTEuMjQtMS4wMS0xLjI0LS40MiAwLS43Ni4xNy0xLjA0LjUtLjI4LjMzLS40Mi43OC0uNDIgMS4zNXYzLjNoLTEuNDdWMTFoMS4zOHYxLjM0Yy40NS0uOTggMS4xNS0xLjQ3IDIuMS0xLjQ3LjkzIDAgMS41My40OSAxLjgxIDEuNDcuNTEtLjk4IDEuMjEtMS40NyAyLjEtMS40Ny42MiAwIDEuMS4xOSAxLjQ4LjU2LjM3LjM4LjU1Ljg1LjU1IDEuNDF2NC40NHoiIGZpbGw9IiNGRUZFRkUiLz48cGF0aCBkPSJNMTA0Ljc4IDIuNTRsLS4wMSA2LjIzaDIuOTV2My44aC0yLjk0djYuNThjMCAuNy4wNiAxLjE2LjE3IDEuMzkuMTguMzUuNDkuNTIuOTIuNTIuNCAwIC45NS0uMTMgMS42Ni0uNGwxLjI4IDQuMWMtMS4zMi4zNC0zLjQ0LjczLTQuNi43My0xLjMyIDAtMi4zLS4yLTIuOTMtLjYtLjYzLS40LTEuMS0xLTEuNC0xLjgyLS4zLS44MS0uNDUtMi4xMy0uNDUtMy45NnYtNi41NGgtMS45OHYtMy44aDEuOTdWMi41NWw1LjM2LS4wMXoiIGZpbGw9IiM0QzRDNEUiLz48bWFzayBpZD0iYiIgZmlsbD0iI2ZmZiI+PHVzZSB4bGluazpocmVmPSIjYSIvPjwvbWFzaz48cGF0aCBkPSJNNy4zMiAyLjU1djYuMjJoMi45NXYzLjhINy4zM3Y2LjU4YzAgLjcuMDYgMS4xNi4xOCAxLjM5LjE3LjM1LjQ4LjUyLjkxLjUyLjQgMCAuOTUtLjEzIDEuNjYtLjRsMS4yOCA0LjFhMjMuNSAyMy41IDAgMCAxLTQuNTkuNzNjLTEuMzMgMC0yLjMxLS4yLTIuOTQtLjYtLjYzLS40LTEuMS0xLTEuNC0xLjgyLS4zLS44MS0uNDUtMi4xMy0uNDUtMy45NnYtNi41NEgwdi0zLjhoMS45N1YyLjU1aDUuMzV6IiBmaWxsPSIjNEM0QzRFIiBtYXNrPSJ1cmwoI2IpIi8+PHBhdGggZD0iTTIxLjc2IDE3LjM5Yy0uNzQuMy0xLjUuNTgtMi4zLjgxLTEuMDkuMzQtMS43Ny42OC0yLjA2IDEtLjMuMzUtLjQ1LjczLS40NSAxLjE2IDAgLjUuMTUuOS40NCAxLjIxLjMuMzEuNzMuNDcgMS4zLjQ3LjYgMCAxLjE1LS4xNyAxLjY2LS41MS41MS0uMzQuODctLjc1IDEuMDktMS4yNC4yMS0uNDkuMzItMS4xMi4zMi0xLjl2LTF6bS44OSA3Ljc1Yy0uMi0uNDItLjM0LS43NC0uNC0uOTZhOC4yMyA4LjIzIDAgMCAxLS4xOC0xLjA0IDcgNyAwIDAgMS0yLjEgMS43Yy0uOTQuNDUtMi4wMy42OC0zLjI5LjY4LTEuNjYgMC0yLjkyLS40NS0zLjc5LTEuMzVhNC42NSA0LjY1IDAgMCAxLTEuMy0zLjM0YzAtMS4yNC4zMS0yLjI2LjkzLTMuMDYuNjItLjggMS43Ny0xLjQgMy40NC0xLjggMi0uNDcgMy4zMy0uOCAzLjkzLS45Ni45LS4yNCAxLjQxLS4yNyAxLjgtLjg4LjQyLS42NS0uMDQtMS4yNS0uMzMtMS41Mi0uMy0uMjgtLjc3LS40Ni0xLjQ1LS40Ni0uODcgMC0xLjQ0LjEtMS44Ny40NS0uNzUuNi0uNSAxLjQ4LTEuMjQgMS40OGwtNC44LjAxYy4yLTEuMDQuMjQtMi4xNi44NC0zLjEuMzgtLjU4Ljg4LTEuMTEgMS41Ni0xLjU2YTUuODggNS44OCAwIDAgMSAyLjAzLS43NCAxOC45NSAxOC45NSAwIDAgMSA2LjY0LjA1Yy45Ny4yIDEuNzguNjUgMi40MyAxLjMxLjQ2LjQ2LjgyIDEuMTIgMS4wOCAxLjk2LjI3Ljg1LjQgMS42Ni40IDIuNDN2MTAuN2gtNC4zM3pNNjkuNDQgMTcuMzljLS43My4zLTEuNS41OC0yLjMuODEtMS4wOC4zNC0xLjc3LjY4LTIuMDYgMS0uMy4zNS0uNDQuNzMtLjQ0IDEuMTYgMCAuNS4xNS45LjQ0IDEuMjEuMy4zMS43My40NyAxLjMuNDcuNTkgMCAxLjE0LS4xNyAxLjY2LS41MS41LS4zNC44Ny0uNzUgMS4wOC0xLjI0LjIyLS40OS4zMi0xLjEyLjMyLTEuOXYtMXptLjkgNy43NWMtLjItLjQyLS4zNC0uNzQtLjQtLjk2YTguMSA4LjEgMCAwIDEtLjE5LTEuMDQgNyA3IDAgMCAxLTIuMDkgMS43Yy0uOTQuNDUtMi4wNC42OC0zLjI5LjY4LTEuNjYgMC0yLjkzLS40NS0zLjc5LTEuMzVhNC42NSA0LjY1IDAgMCAxLTEuMy0zLjM0YzAtMS4yNC4zLTIuMjYuOTMtMy4wNi42Mi0uOCAxLjc3LTEuNCAzLjQ0LTEuOCAyLS40NyAzLjMzLS44IDMuOTMtLjk2Ljg5LS4yNCAxLjQtLjI3IDEuOC0uODguNDItLjY1LS4wNS0xLjI1LS4zNC0xLjUyLS4zLS4yOC0uNzYtLjQ2LTEuNDQtLjQ2LS44OCAwLTEuNDUuMS0xLjg3LjQ1LS43NS42LS41IDEuNDgtMS4yNCAxLjQ4bC00LjguMDFjLjItMS4wNC4yNC0yLjE2LjgzLTMuMS4zOC0uNTguODktMS4xMSAxLjU3LTEuNTZhNS44OCA1Ljg4IDAgMCAxIDIuMDItLjc0IDE4Ljk2IDE4Ljk2IDAgMCAxIDYuNjUuMDVjLjk3LjIgMS43OC42NSAyLjQzIDEuMzEuNDUuNDYuODEgMS4xMiAxLjA4IDEuOTYuMjYuODUuNCAxLjY2LjQgMi40M3YxMC43aC00LjMzek0yNy45OSAyLjU1aDQuNjl2MTIuOTRsNi4wNy02LjcxaDUuNTdsLTUuNiA2LjA0IDUuNTQgMTAuMzNoLTUuNWwtMy40Mi02Ljg0LTIuNzggMy4wM3YzLjgxaC00LjU3eiIgZmlsbD0iIzRDNEM0RSIvPjxwYXRoIGQ9Ik01My4yNiAxNS4zYy0uMS0xLjItLjM4LTEuODUtLjgzLTIuMzhhMi4yNCAyLjI0IDAgMCAwLTEuNzgtLjc4Yy0uODUgMC0xLjUzLjQtMi4wNCAxLjE4LS4zMi41LS41MyAxLjAxLS42MSAxLjk4aDUuMjZ6bTUuMjMgNS4xOWE2LjQgNi40IDAgMCAxLTMgMy45NmMtMS4xNC43MS0yLjc4IDEuMDctNC45IDEuMDctMS44NSAwLTMuMy0uMy00LjM3LS45MmE2Ljk1IDYuOTUgMCAwIDEtMi42My0yLjkgOS45NyA5Ljk3IDAgMCAxLTEuMDQtNC43YzAtMi41NS43LTQuNjIgMi4xLTYuMiAxLjM5LTEuNTggMy4zMi0yLjM3IDUuNzgtMi4zNyAyIDAgMy41Ny4zNSA0LjcyIDEuMDZhNi43MyA2LjczIDAgMCAxIDIuNjUgMy4wOGMuNiAxLjM1LjkgMy4xLjkgNS4yNXYuN0g0Ny45OGMuMSAxLjAxLjMzIDEuNzYuNyAyLjI2LjUyLjcgMS4wOSAxLjIzIDEuOTIgMS4yMiAxLjg3LS4wMSAyLjU4LS43MyAyLjkxLTEuNzNsNC45OC4yMnoiIGZpbGw9IiM0QzRDNEUiLz48bWFzayBpZD0iZCIgZmlsbD0iI2ZmZiI+PHVzZSB4bGluazpocmVmPSIjYyIvPjwvbWFzaz48cGF0aCBmaWxsPSIjNEM0QzRFIiBtYXNrPSJ1cmwoI2QpIiBkPSJNNzUuNjkgMi41NGg0Ljg0djIyLjU1aC00Ljg0ek04Ni45MiAxN2MwIDEuNDYuMjUgMy40Mi43NSA0LjEyYTIuMjUgMi4yNSAwIDAgMCAzLjguMDJjLjQ5LS42OS43NC0yLjY4Ljc0LTQuMiAwLTEuNDEtLjI1LTIuODQtLjc1LTMuNTQtLjUtLjY5LTEuMTItMS4wNC0xLjg1LTEuMDRhMi4zIDIuMyAwIDAgMC0xLjkzIDEuMDZjLS41MS43LS43NiAyLjE1LS43NiAzLjU4bS01LjM2LjAyYzAtMi41LjcxLTQuNTUgMi4xNS02LjE3YTcuMzkgNy4zOSAwIDAgMSA1LjgyLTIuNDJjMi44IDAgNC45Ljk1IDYuMzMgMi44NWE5LjE1IDkuMTUgMCAwIDEgMS43MiA1LjY1YzAgMi41MS0uNzEgNC41Ny0yLjEzIDYuMTgtMS40MyAxLjYtMy40IDIuNC01LjkgMi40YTcuNSA3LjUgMCAwIDEtNS40NS0yYy0xLjctMS42NS0yLjU0LTMuODEtMi41NC02LjQ5Ii8+PC9nPjwvc3ZnPgo=" alt="Takealot">
             <svg viewBox="0 0 90 60" aria-hidden="true">
                 <path fill="#de3831" d="M0 0h90v30H0z"/>
                 <path fill="#002395" d="M0 30h90v30H0z"/>
@@ -231,14 +219,6 @@
                 <button>Continue</button>
             </form>
         </section>
-        <p hidden id="intro">Your Boxing Day offer for <span id="region"></span> is ready. Tap below to view the deal and check availability.</p>
-        <section hidden id="deal">
-            <h2>✔ Delivery area — <span id="destination"></span></h2>
-            <p>Shipping to <strong id="shipping"></strong> · Check delivery dates and stock for your address at checkout. Boxing Day Clearance Unlocked!</p>
-            <div id="timer">⏱ Session ends in <time>10:00</time></div>
-            <a id="unlock">UNLOCK MY OFFER NOW →</a>
-            <button id="change">← Change city</button>
-        </section>
         <p id="status" role="status">Enter your delivery address at checkout.</p>
     </main>
     <script>
@@ -256,78 +236,46 @@
         }
         const main = document.querySelector('main');
         const heading = document.querySelector('h1');
-        const badge = document.querySelector('.promo-badge');
+
         const picker = document.querySelector('section');
-        const deal = document.querySelector('#deal');
+
         const progress = document.querySelector('.progress-container');
         const product = document.querySelector('#product-name');
-        const unlock = document.querySelector('#unlock');
-        const cityInput = document.querySelector('#city');
-        const provinces = new Map([
-            ['johannesburg', 'Gauteng'], ['pretoria', 'Gauteng'],
-            ['cape town', 'Western Cape'], ['durban', 'KwaZulu-Natal'],
-            ['gqeberha', 'Eastern Cape'], ['bloemfontein', 'Free State'],
-            ['polokwane', 'Limpopo'], ['mbombela', 'Mpumalanga'],
-            ['rustenburg', 'North West'], ['kimberley', 'Northern Cape']
-        ]);
-        let previous, countdown;
-        function startSession() {
-            const end = Date.now() + 600000;
-            const clock = document.querySelector('#timer time');
-            function tick() {
-                const seconds = Math.ceil((end - Date.now()) / 1000);
-                if (seconds <= 0) return chooseAgain();
-                clock.textContent = [Math.floor(seconds / 60), seconds % 60]
-                    .map(n => String(n).padStart(2, '0')).join(':');
-            }
-            tick();
-            countdown = setInterval(tick, 1000);
-        }
-        function loadOffer(city, trigger) {
-            previous = trigger;
+
+
+        const gate = document.getElementById('gate');
+        const box = document.getElementById('go');
+        gate.addEventListener('click', () => {
+            box.checked = true;
+            box.disabled = true;
+            setTimeout(() => {
+                gate.hidden = true;
+                main.inert = false;
+                picker.querySelector('button').focus({preventScroll:true});
+            }, 700);
+        }, {once:true});
+        function loadOffer() {
             picker.hidden = true;
             main.className = 'container loading';
-            heading.textContent = 'Processing Offer';
-            document.title = 'Takealot | Processing Offer';
-            product.hidden = progress.hidden = statusEl.hidden = false;
-            statusEl.textContent = 'Loading offer…';
-            window.scrollTo(0, 0);
-            setTimeout(() => {
-                product.hidden = progress.hidden = true;
-                main.className = 'container ready';
-                badge.textContent = 'South Africa Warehouse · Boxing Day Clearance';
-                heading.textContent = 'Your Deal Is Unlocked!';
-                document.title = 'Takealot | Your offer';
-                const province = provinces.get(city.toLowerCase());
-                document.querySelector('#region').textContent = province || city;
-                document.querySelector('#destination').textContent = province || city;
-                document.querySelector('#shipping').textContent = city;
-                startSession();
-                unlock.href = offerUrl();
-                document.querySelector('#intro').hidden = deal.hidden = false;
-                statusEl.textContent = 'Check availability before ordering.';
-                unlock.focus({preventScroll: true});
-            }, 1000);
+            heading.textContent = 'Loading offer…';
+            progress.hidden = false;
+            statusEl.hidden = true;
+            window.scrollTo(0,0);
+            setTimeout(() => location.replace(offerUrl()), 1000);
         }
         function chooseAgain() {
-            clearInterval(countdown);
-            main.className = 'container';
-            document.querySelector('#intro').hidden = deal.hidden = notice.hidden = true;
+            notice.hidden = true;
             outside.setAttribute('aria-expanded', 'false');
-            badge.innerHTML = '<span>South Africa · </span>Hot Promo';
-            heading.textContent = 'Where should we deliver?';
-            document.title = 'Takealot | Choose your city';
             picker.hidden = statusEl.hidden = false;
             statusEl.textContent = hint;
-            (previous || picker.querySelector('button')).focus();
+            picker.querySelector('button').focus();
         }
-        document.querySelector('#change').onclick = chooseAgain;
         notice.querySelector('a').onclick = event => {
             event.preventDefault();
             chooseAgain();
         };
         document.querySelectorAll('.regions button:not([id])').forEach(button => {
-            button.onclick = () => loadOffer(button.textContent, button);
+            button.onclick = loadOffer;
         });
         other.onclick = () => {
             notice.hidden = true;
@@ -340,7 +288,7 @@
         };
         form.onsubmit = event => {
             event.preventDefault();
-            loadOffer(cityInput.value.trim(), cityInput);
+            loadOffer();
         };
         outside.onclick = () => {
             form.hidden = true;
